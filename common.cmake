@@ -24,7 +24,7 @@
 add_compile_options(/MP)
 
 # General language options (require language standards specified)
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -132,15 +132,9 @@ endfunction()
 function(copyCommand list dest)
     foreach(fullFileName ${list})
         get_filename_component(file ${fullFileName} NAME)
-        message("Generating custom command for ${fullFileName}")
-        add_custom_command(
-            OUTPUT   ${dest}/${file}
-            PRE_BUILD
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${dest}
-            COMMAND ${CMAKE_COMMAND} -E copy ${fullFileName}  ${dest}
-            MAIN_DEPENDENCY  ${fullFileName}
-            COMMENT "Updating ${file} into ${dest}"
-        )
+        message("Copying ${fullFileName} into ${dest}")
+        file(MAKE_DIRECTORY ${dest})
+        configure_file(${fullFileName} ${dest}/${file} COPYONLY)
     endforeach()
 endfunction()
 

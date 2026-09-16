@@ -39,7 +39,7 @@
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb/stb_image_write.h"
 
-using namespace std::experimental;
+using namespace std;
 
 namespace cauldron
 {

@@ -71,7 +71,7 @@
 #include "pix/pix3.h"
 #define PIX_CAPTURE_PATH L"tempPix.wpix"
 
-using namespace std::experimental;
+using namespace std;
 
 // map DisplayMode values to JSON as strings
 NLOHMANN_JSON_SERIALIZE_ENUM(DisplayMode, {

@@ -43,7 +43,7 @@ using namespace cauldron;
 
 static const Texture* CreateBlueNoiseTexture()
 {
-    byte blueNoise[128][128][4] = {};
+    std::byte blueNoise[128][128][4] = {};
 
     for (int x = 0; x < 128; ++x)
     {
@@ -54,10 +54,10 @@ static const Texture* CreateBlueNoiseTexture()
             float const f2 = samplerBlueNoiseErrorDistribution_128x128_OptimizedFor_2d2d2d2d_1spp(x, y, 0, 2);
             float const f3 = samplerBlueNoiseErrorDistribution_128x128_OptimizedFor_2d2d2d2d_1spp(x, y, 0, 3);
 
-            blueNoise[x][y][0] = static_cast<byte>(f0 * UCHAR_MAX);
-            blueNoise[x][y][1] = static_cast<byte>(f1 * UCHAR_MAX);
-            blueNoise[x][y][2] = static_cast<byte>(f2 * UCHAR_MAX);
-            blueNoise[x][y][3] = static_cast<byte>(f3 * UCHAR_MAX);
+            blueNoise[x][y][0] = static_cast<std::byte>(f0 * UCHAR_MAX);
+            blueNoise[x][y][1] = static_cast<std::byte>(f1 * UCHAR_MAX);
+            blueNoise[x][y][2] = static_cast<std::byte>(f2 * UCHAR_MAX);
+            blueNoise[x][y][3] = static_cast<std::byte>(f3 * UCHAR_MAX);
         }
     }
 

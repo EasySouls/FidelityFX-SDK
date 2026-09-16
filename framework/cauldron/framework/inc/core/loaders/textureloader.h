@@ -26,8 +26,7 @@
 #include "misc/helpers.h"
 #include "render/texture.h"
 
-#define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING    // To avoid receiving deprecation error since we are using C++11 only
-#include <experimental/filesystem>
+#include <filesystem>
 
 #include <functional>
 
@@ -51,12 +50,12 @@ namespace cauldron
      */
     struct TextureLoadInfo
     {
-        std::experimental::filesystem::path TextureFile;                    ///< Path to the texture to load.
+        std::filesystem::path TextureFile;                                  ///< Path to the texture to load.
         bool                                SRGB = true;                    ///< If we need this to be in SRGB format.
         float                               AlphaThreshold = 1.f;           ///< Alpha threshold for alpha generation.
         ResourceFlags                       Flags = ResourceFlags::None;    ///< <c><i>ResourceFlags</i></c> for the loaded <c><i>Texture</i></c>.
 
-        TextureLoadInfo(std::experimental::filesystem::path file, bool srgb = true, float alphaThreshold = 1.f, ResourceFlags flags = ResourceFlags::None) : TextureFile(file), SRGB(srgb), AlphaThreshold(alphaThreshold), Flags(flags) {};
+        TextureLoadInfo(std::filesystem::path file, bool srgb = true, float alphaThreshold = 1.f, ResourceFlags flags = ResourceFlags::None) : TextureFile(file), SRGB(srgb), AlphaThreshold(alphaThreshold), Flags(flags) {};
     };
 
     /**
@@ -89,7 +88,7 @@ namespace cauldron
         /**
          * @brief   Loads the texture data to memory according to the DataBlock type.
          */
-        virtual bool LoadTextureData(std::experimental::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) = 0;
+        virtual bool LoadTextureData(std::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) = 0;
 
         /**
          * @brief   Copies the texture data to the resource's backing memory.
@@ -119,7 +118,7 @@ namespace cauldron
         /**
          * @brief   Loads the texture data to memory according to the DataBlock type.
          */
-        virtual bool LoadTextureData(std::experimental::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) override;
+        virtual bool LoadTextureData(std::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) override;
 
         
         /**
@@ -154,7 +153,7 @@ namespace cauldron
         /**
          * @brief   Loads the texture data to memory according to the DataBlock type.
          */
-        virtual bool LoadTextureData(std::experimental::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) override;
+        virtual bool LoadTextureData(std::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) override;
 
         /**
          * @brief   Copies the texture data to the resource's backing memory.
@@ -182,7 +181,7 @@ namespace cauldron
          * @brief   As the MemTextureDataBlock is backed by memory already, LoadTextureData does nothing and should not be called.
          *          This function will assert if called.
          */
-        virtual bool LoadTextureData(std::experimental::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) override;
+        virtual bool LoadTextureData(std::filesystem::path& textureFile, float alphaThreshold, TextureDesc& texDesc) override;
 
         /**
          * @brief   Copies the texture data to the resource's backing memory.

@@ -28,8 +28,8 @@
 #include "misc/fileio.h"
 
 #define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING    // To avoid receiving deprecation error since we are using C++11 only
-#include <experimental/filesystem>
-using namespace std::experimental;
+#include <filesystem>
+using namespace std;
 #include <sstream>
 
 #include <wrl.h>
