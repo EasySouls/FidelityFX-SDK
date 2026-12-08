@@ -1184,7 +1184,10 @@ DWORD WINAPI composeAndPresent_presenterThread(LPVOID pParam)
                     // if no frame was presented, we still need to update the semaphore
                     if (toWait.count > 0)
                     {
-                        presenter->presentQueue.submit(VK_NULL_HANDLE, toWait, SubmissionSemaphores());
+                        // submit() takes the signal semaphores by non-const reference
+                        // (it resets them), so it cannot bind to a temporary.
+                        SubmissionSemaphores noSemaphoresToSignal;
+                        presenter->presentQueue.submit(VK_NULL_HANDLE, toWait, noSemaphoresToSignal);
                     }
 
                     numFramesSentForPresentation = entry.numFramesSentForPresentationBase + entry.numFramesToPresent;
@@ -2823,7 +2826,10 @@ VkResult FrameInterpolationSwapChainVK::submitCompositionOnGameQueue(const Pacin
         // if no frame was presented, we still need to update the semaphore
         if (toWait.count > 0)
         {
-            res = presentInfo.gameQueue.submit(VK_NULL_HANDLE, toWait, SubmissionSemaphores());
+            // submit() takes the signal semaphores by non-const reference
+            // (it resets them), so it cannot bind to a temporary.
+            SubmissionSemaphores noSemaphoresToSignal;
+            res = presentInfo.gameQueue.submit(VK_NULL_HANDLE, toWait, noSemaphoresToSignal);
         }
     }
 

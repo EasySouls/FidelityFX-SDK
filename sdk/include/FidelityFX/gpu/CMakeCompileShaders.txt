@@ -37,6 +37,14 @@ function(compile_shaders_with_depfile
 	SHADER_FILES OUTPUT_PATH
 	PERMUTATION_OUTPUTS)
 
+	# The caller passes the *name* of the variable that should receive the
+	# generated headers. Keep that name separate from the accumulator: using the
+	# parameter itself as the accumulator leaves the literal variable name in the
+	# output list, which generators that treat DEPENDS as real files (e.g. Ninja)
+	# reject as a missing input.
+	set(_PERMUTATION_OUTPUTS_VAR "${PERMUTATION_OUTPUTS}")
+	set(PERMUTATION_OUTPUTS "")
+
 	#message(STATUS "OUTPUT_PATH=${OUTPUT_PATH}")
 	#message(STATUS "EXE=${EXECUTABLE}")
 	#message(STATUS "BASE=${BASE_ARGS}")
@@ -127,7 +135,7 @@ function(compile_shaders_with_depfile
 		list(APPEND PERMUTATION_OUTPUTS ${WAVE64_16BIT_PERMUTATION_HEADER})
 	endforeach(PASS_SHADER)
 
-	set(${PERMUTATION_OUTPUTS} ${PERMUTATION_OUTPUTS} PARENT_SCOPE)
+	set(${_PERMUTATION_OUTPUTS_VAR} ${PERMUTATION_OUTPUTS} PARENT_SCOPE)
 endfunction()
 
 # macro to add shader output files to a list for dependencies
